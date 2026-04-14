@@ -1,4 +1,5 @@
 import {model, Schema} from "mongoose";
+import bcrypt from "bcrypt";
 
 const userAccountSchema = new Schema({
     // login: {
@@ -59,5 +60,9 @@ userAccountSchema.pre('save', async function () {
         this.password = await bcrypt.hash(this.password, salt);
     }
 })
+
+userAccountSchema.methods.comparePassword = async function (plainTextPassword){
+    return bcrypt.compare(plainTextPassword, this.password);
+}
 
 export default model('UserAccount', userAccountSchema, 'users');
