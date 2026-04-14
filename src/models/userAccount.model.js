@@ -1,0 +1,57 @@
+import {model, Schema} from "mongoose";
+
+const userAccountSchema = new Schema({
+    // login: {
+    //     type: String,
+    //     required: true,
+    // },
+
+    _id: {
+        type: String,
+        required: true,
+        alias: 'login' // то что приходит с именем login ьудет .... + - быстрый поиск - исли бы пользователь захотел изменить логин то нужно пересмотреть все его посты и переименовать все его старые постны на новый логин
+    },
+
+    password: {
+        type: String,
+        required: true
+    },
+
+    firstName: {
+        type: String,
+        required: true
+    },
+
+    lastName: {
+        type: String,
+        required: true
+    },
+
+    roles: {
+        type: [String],
+        default: ['USER']
+    }
+}, {
+    versionKey: false,
+    toJSON: {
+        transform: (doc, ret, options) => {
+            ret.login = doc._id;
+            delete ret.password;
+            delete ret._id;
+            if (options?.hidePersonal) {
+                delete ret.firstName;
+                delete ret.lastName;
+            }
+        }
+    },
+    toObject: {
+        transform: (doc, ret) => {
+            ret.login = doc._id;
+            delete ret.password;
+            delete ret._id;
+        }
+    }
+});
+userAccountSchema.pre
+
+export default model('UserAccount', userAccountSchema, 'users');
