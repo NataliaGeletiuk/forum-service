@@ -52,6 +52,12 @@ const userAccountSchema = new Schema({
         }
     }
 });
-userAccountSchema.pre
+
+userAccountSchema.pre('save', async function () {
+    if (this.isModified('password')) {
+        const salt = await bcrypt.genSalt(12);
+        this.password = await bcrypt.hash(this.password, salt);
+    }
+})
 
 export default model('UserAccount', userAccountSchema, 'users');
