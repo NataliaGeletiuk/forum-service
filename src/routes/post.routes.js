@@ -10,7 +10,7 @@ router.patch('/post/:id/like', postController.addLike);
 router.get('/posts/author/:author', postController.getPostsByAuthor);
 router.patch('/post/:id/comment/:commenter', postController.addComment);
 router.get('/posts/tags', postController.getPostsByTags);
-router.get('/posts/period', postController.getPostByPeriod);
+router.get('/posts/period', postController.getPostsByPeriod);
 router.patch('/post/:id', postController.updatePost);
 
 export default router;

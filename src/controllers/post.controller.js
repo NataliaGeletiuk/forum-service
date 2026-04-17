@@ -19,39 +19,57 @@ class PostController {
         }
     }
 
-    async deletePost(req, res,next){
-        //TODO handle service post deletion
-        throw new Error("Not implemented");
+    async deletePost(req, res, next) {
+        try {
+            const post = await postService.deletePost(req.params.id);
+            return res.json(post);
+        } catch (e) {
+            return next(e);
+        }
     }
 
-    async addLike(req, res,next){
-        //TODO handle service like addition
-        throw new Error("Not implemented");
+    async addLike(req, res, next) {
+        try {
+            await postService.addLike(req.params.id);
+            return res.sendStatus(204)
+        } catch (e) {
+            return next(e);
+        }
     }
 
-    async getPostsByAuthor(req, res,next){
-        //TODO handle service retrieval of posts by author
-        throw new Error("Not implemented");
+    async getPostsByAuthor(req, res, next) {
+        return res.json(await postService.getPostsByAuthor(req.params.author));
     }
 
-    async addComment(req, res,next){
-        //TODO handle service comment addition
-        throw new Error("Not implemented");
+    async addComment(req, res, next) {
+        try {
+            const post = await postService.addComment(req.params.id, req.params.commenter, req.body.message);
+            return res.json(post);
+        } catch (e) {
+            return next(e);
+        }
     }
 
-    async getPostsByTags(req, res,next){
-        //TODO handle service retrieval of posts by tags
-        throw new Error("Not implemented");
+    async getPostsByTags(req, res, next) {
+        let values = req.query.values;
+        if (Array.isArray(req.query.values)) {
+            values = req.query.values.join(',');
+        }
+        return res.json(await postService.getPostsByTags(values));
     }
 
-    async getPostByPeriod(req,res,next){
-        //TODO handle service retrieval posts by period
-        throw new Error("Not implemented");
+    async getPostsByPeriod(req, res, next) {
+        const {dateFrom, dateTo} = req.query;
+        return res.json(await postService.getPostsByPeriod(dateFrom, dateTo));
     }
 
-    async updatePost(req,res,next){
-        //TODO handle service post update
-        throw new Error("Not implemented");
+    async updatePost(req, res, next) {
+        try {
+            const post = await postService.updatePost(req.params.id, req.body);
+            return res.json(post);
+        } catch (e) {
+            return next(e);
+        }
     }
 }
 

@@ -15,10 +15,12 @@ const authentication = async (req, res, next) => {
             return res.status(401).json({message: 'Invalid login or password'});
         }
     }
+
     //тк после входа и проверки секьюрность нам уже не нужна то мы от нее избавляемся
     req.headers.authrisation ='';
     req.principal = {userName:login, roles: userAccount.roles}
     next();
 }
+
 
 export default authentication;
